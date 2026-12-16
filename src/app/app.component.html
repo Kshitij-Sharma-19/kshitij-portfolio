@@ -1,0 +1,146 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a href="#top" class="logo">{{ profile.name }}</a>
+  <button class="nav-toggle" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav aria-label="Main" [class.open]="menuOpen()">
+    <a href="#about"      (click)="menuOpen.set(false)">About</a>
+    <a href="#experience" (click)="menuOpen.set(false)">Experience</a>
+    <a href="#projects"   (click)="menuOpen.set(false)">Projects</a>
+    <a href="#skills"     (click)="menuOpen.set(false)">Skills</a>
+    <a href="#honors"     (click)="menuOpen.set(false)">Honors</a>
+    <a href="#contact" class="pill" (click)="menuOpen.set(false)">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="top" class="hero">
+    <div class="intro">
+      <p class="status"><i></i>Open to new roles</p>
+      <p class="tagline">const role = <span>"{{ profile.role }}"</span>;</p>
+      <h1>{{ profile.headline }}</h1>
+      <p class="lead">{{ profile.intro }}</p>
+      <div class="actions">
+        <a class="btn primary" href="Resume_Kshitij_Sharma.pdf" target="_blank" rel="noopener">↓ Download résumé</a>
+        <a class="btn ghost" href="#projects">View projects</a>
+      </div>
+    </div>
+    <aside class="card glance" aria-label="At a glance">
+      <h2>// at a glance</h2>
+      <dl>@for (g of glance; track g.k) { <div><dt>{{ g.k }}</dt><dd>{{ g.v }}</dd></div> }</dl>
+    </aside>
+  </section>
+
+  <section id="about">
+    <p class="section-label">about me</p>
+    <div class="trio">
+      @for (p of pillars; track p.title) {
+        <article class="card pillar"><h3>{{ p.title }}</h3><p>{{ p.text }}</p></article>
+      }
+    </div>
+    <div class="numbers">
+      @for (n of numbers; track n.t) { <div><strong>{{ n.n }}</strong><span>{{ n.t }}</span></div> }
+    </div>
+  </section>
+
+  <section id="experience">
+    <p class="section-label">experience</p>
+    <h2>Where I've worked</h2>
+    @for (j of jobs; track j.when) {
+      <article class="card job">
+        <div class="meta">
+          <p class="when">{{ j.when }}</p>
+          <h3>{{ j.title }}</h3>
+          <p class="org">{{ j.org }}</p>
+        </div>
+        <div>
+          <p class="about">{{ j.about }}</p>
+          <ul>@for (d of j.did; track d) { <li>{{ d }}</li> }</ul>
+          <p class="tools">
+            <span class="label">stack:</span>
+            @for (t of j.tools; track t) { <em>{{ t }}</em> }
+          </p>
+        </div>
+      </article>
+    }
+  </section>
+
+  <section id="projects">
+    <p class="section-label">projects</p>
+    <h2>Things I've built</h2>
+    <p class="sub">Select a domain to explore the project.</p>
+    <div class="tabs" role="tablist">
+      @for (w of work; track w.tab; let i = $index) {
+        <button role="tab" [attr.aria-selected]="i === idx()" [class.on]="i === idx()" (click)="idx.set(i)">{{ w.tab }}</button>
+      }
+    </div>
+    <article class="card project">
+      <p class="kind">{{ current().kind }}</p>
+      <h3>{{ current().name }}</h3>
+      <div class="cols">
+        <div><h4>What it is</h4><p>{{ current().what }}</p></div>
+        <div><h4>What I did</h4><p>{{ current().mine }}</p></div>
+      </div>
+      <p class="tools">
+        <span class="label">built with:</span>
+        @for (t of current().tools; track t) { <em>{{ t }}</em> }
+      </p>
+      @if (current().url) { <a class="link" target="_blank" [href]="current().url">GitHub repo →</a> }
+      @if (current().link) { <a class="link" target="_blank" [href]="current().link">Live demo →</a> }
+    </article>
+  </section>
+
+  <section id="skills">
+    <p class="section-label">skills</p>
+    <h2>My toolkit</h2>
+    <div class="trio">
+      @for (s of skills; track s.level) {
+        <article class="card">
+          <h3>{{ s.level }}</h3>
+          <p class="note">{{ s.note }}</p>
+          <ul class="chips">@for (i of s.items; track i) { <li>{{ i }}</li> }</ul>
+        </article>
+      }
+    </div>
+    <h2 class="mt">Certificates &amp; education</h2>
+    <div class="proof">
+      @for (p of proof; track p.t) {
+        <article class="card"><h3>{{ p.t }}</h3><p>{{ p.s }}</p></article>
+      }
+    </div>
+  </section>
+
+  <section id="honors">
+    <p class="section-label">recognition</p>
+    <h2>Honors &amp; awards</h2>
+    <p class="sub">Recognitions from global competitions, industry programs and community service.</p>
+    <div class="honors-grid">
+      @for (h of honors; track h.title) {
+        <article class="card honor-card">
+          <div class="honor-icon">{{ h.icon }}</div>
+          <div class="honor-body">
+            <h3>{{ h.title }}</h3>
+            <p class="honor-meta">{{ h.issuer }} · {{ h.date }}</p>
+            <p class="honor-desc">{{ h.desc }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <p class="section-label">contact</p>
+    <h2>Let's build something</h2>
+    <p>I'm looking for backend and full stack roles, and I'm open to AI engineering work. Email is the fastest way to reach me.</p>
+    <a class="btn big" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    <p class="meta">{{ profile.phone }} · {{ profile.location }}</p>
+    <p class="contact-links">
+      @for (l of profile.links; track l.label) {
+        <a [href]="l.url" target="_blank" rel="noopener noreferrer" class="lk">{{ l.label }}</a>
+      }
+    </p>
+  </section>
+</main>
+
+<footer>// © {{ year }} {{ profile.name }} — crafted with Angular &amp; AI</footer>
